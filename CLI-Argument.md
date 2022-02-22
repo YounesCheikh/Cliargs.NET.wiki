@@ -43,5 +43,59 @@ The long name and the short name could be set during the argument creation:
                 .WithShortName("u");
 ``` 
 
+## Description 
+The argument description is usually used to be displayed on help output to describe the role of an argument. 
 
- 
+```csharp 
+var username = CliArg.New<string>("username")
+                .WithLongName("user")
+                .WithShortName("u")
+                .WithDescription("The username with no space"); // Extension method to set the description
+```
+## Usage 
+The argument usage is an example displayed to the user when an error occures during the parsing process or in case of a missing value. 
+
+```csharp 
+var username = CliArg.New<string>("username")
+                .WithLongName("user")
+                .WithShortName("u")
+                .WithUsage("--user JohnDoe"); // This will be displayed in case of an error
+```
+
+## Validation Rules 
+Each argument has a set of rules to validate the value once parsed. This rules could be added one by one using the method `WithValidationRule` or added all together using the method `WithValidationRules`. 
+
+```csharp
+// single validation rule
+var username = CliArg.New<string>("username")
+                .WithShortName("u")
+                .WithDescription("The username starting with J")
+                .WithUsage("--user John")
+                .ValidatedWithRule(
+                    // The following rule ensures the user is starting with J.
+                    ConditionalRule<string>.WithCondition(
+                        s=> s.StartsWith("J"))
+                    WithValidationError("User name must start with J")
+                );
+
+// a set of rules
+var month = CliArg.New<uint>("month")
+                .WithShortName("m")
+                .WithDescription("The month from 1 to 12")
+                .WithUsage("--month 10 | -m 10")
+                .ValidatedWithRules(
+                    // Rule for month to be >= 1 and <= 12
+                     GreaterThanOrEqualsRule<uint>.Value(1),
+                     LessThanOrEqualsRule<uint>.Value(12)
+                );
+```
+
+## Value to Typed Value Converter 
+For the basic type arguments (such as `Integer`, `String`, `Boolean`... ) the default converter `ValueTypeConverter` works fine, however, for some custom complex type, you may need to create your own converter in order to implement the correct way for converting the value from the input string to a typed value. 
+> For Enumerations, The library Cliargs.NET comes with a native converter named `StringToEnumConverter`.
+
+```csharp
+var customArg = CliArg.New<CustomType>("Arg")
+                .WithShortName("ar")
+                .ValueConvertedWith(new MyCustomConverter());
+```
