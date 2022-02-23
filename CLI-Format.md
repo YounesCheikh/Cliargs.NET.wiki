@@ -4,4 +4,24 @@ The format is the definition of the prefix for long name and short name of argum
 The default native format is `--long-argument-name argValue -short-name value --option` 
 
 # Custom Format
-> Todo: add description of implementation and usage of new custom format.
+
+The customize the input format you can create your own format class by implementing the base class `CliArgsFormat`. 
+
+```csharp
+public class CustomFormat : CliArgsFormat
+    {
+        public CustomFormat() : base(':', "/:", "/") { }
+    }
+```
+
+Then from main specify the Input format to use during the initialization : 
+```csharp 
+AppCliArgs.Initialize<CliArgsSetup>(new CustomFormat());
+```
+
+Other easy way to do is by creating a new instance from the default format and set the arguments from constructor:
+
+```csharp
+// /:long-name=vlaue /short=other-value
+AppCliArgs.Initialize<CliArgsSetup>(new CliArgsFormat('=', "/:", "/"));
+```
