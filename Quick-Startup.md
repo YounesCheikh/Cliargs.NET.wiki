@@ -6,7 +6,7 @@ The name is mandatory argument, while the age is not. the user has the possiblit
 > The full example could be found on [Github repository](https://github.com/YounesCheikh/Cliargs.NET/tree/main/src/Cliargs.Demo) 
 ## 1. Create a Setup class
 The Setup class is the main class hosting the configuration of the Cliargs.NET, this class must have the method `Configure` implemented. 
-All arguments must be declared in this method, so Cliargs will now exactly what arguments to look for, the type of each argument, the category (Required, optional...). 
+All arguments must be declared in this method, so Cliargs will know exactly what arguments to look for, the type of each argument, the category (Required, optional...). 
 Also for each argument there are a set of other options to be set during the argument initialization. 
 
 ```csharp
